@@ -95,7 +95,7 @@ xcodebuild -scheme FirebaseEmailAuthUI -destination 'generic/platform=iOS Simula
 - The minimum deployment target is iOS 18, and pre-iOS 13 availability checks have been dropped.
 - `FUIEmailAuth` initializers are named `initWithAuthUI:signInMethod:…` instead of `initAuthAuthUI:…`.
 - The email sign-in flow no longer calls the deprecated `fetchSignInMethodsForEmail:`, so it works with Firebase's Email Enumeration Protection enabled.
-- Dependencies are tracked against current releases: Firebase 12, GoogleSignIn 10, and Facebook SDK 18.
+- Dependencies are tracked against current releases: Firebase 12–13, GoogleSignIn (main branch, pending a release supporting Firebase 13), and Facebook SDK 18.
 
 ## Contributing
 

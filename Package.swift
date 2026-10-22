@@ -74,7 +74,7 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/google/GoogleSignIn-iOS",
-      from: "10.0.0"
+      branch: "main"
     ),
     .package(
       url: "https://github.com/google/GoogleUtilities.git",
