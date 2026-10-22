@@ -376,12 +376,6 @@ static NSString *const kFirebaseAuthUIFrameworkMarker = @"FirebaseUI-iOS";
     if ([self.delegate respondsToSelector:@selector(authUI:didSignInWith:error:)]) {
       [self.delegate authUI:self didSignInWith:authDataResult error:error];
     }
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    if ([self.delegate respondsToSelector:@selector(authUI:didSignInWithUser:error:)]) {
-      [self.delegate authUI:self didSignInWithUser:authDataResult.user error:error];
-    }
-#pragma clang diagnostic pop
   });
 }
 

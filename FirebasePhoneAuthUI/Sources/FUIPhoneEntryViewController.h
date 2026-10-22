@@ -22,26 +22,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface FUIPhoneEntryViewController : FUIAuthBaseViewController
 
-/** @fn initWithNibName:bundle:authUI:
-    @brief Designated initializer.
-    @param nibNameOrNil The name of the nib file to associate with the view controller.
-    @param nibBundleOrNil The bundle in which to search for the nib file.
-    @param authUI The @c FUIAuth instance that manages this view controller.
- */
-- (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil
-                         bundle:(nullable NSBundle *)nibBundleOrNil
-                         authUI:(FUIAuth *)authUI
-__attribute__((deprecated("This is deprecated API and will be removed in a future release."
-                          "Please use initWithNibName:bundle:authUI:phoneNumber:")));
-
-/** @fn initWithAuthUI:
-    @brief Convenience initializer.
-    @param authUI The @c FUIAuth instance that manages this view controller.
- */
-- (instancetype)initWithAuthUI:(FUIAuth *)authUI
-__attribute__((deprecated("This is deprecated API and will be removed in a future release."
-                          "Please use initWithNibName:bundle:authUI:phoneNumber:")));
-
 /** @fn initWithAuthUI:phoneNumber:countryCodes:
     @brief Convenience initializer.
     @param authUI The @c FUIAuth instance that manages this view controller.

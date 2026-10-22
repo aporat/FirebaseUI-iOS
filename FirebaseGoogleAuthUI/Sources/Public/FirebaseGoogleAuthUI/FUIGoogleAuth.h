@@ -75,19 +75,7 @@ static NSString *const kGoogleUserInfoProfileScope = @"https://www.googleapis.co
 - (instancetype)initWithAuthUI:(FUIAuth *)authUI
                         scopes:(NSArray <NSString *> *)scopes NS_DESIGNATED_INITIALIZER;
 
-/** @fn init
-    @brief Convenience initializer. Calls designated init with default
-        scopes of "email" and "profile".
- */
-- (instancetype)init
-__attribute__((deprecated("Instead use initWithAuthUI:")));
-
-/** @fn initWithScopes:
-    @param scopes   The user account scopes required by the app. A list of possible scopes can be
-        found at https://developers.google.com/identity/protocols/googlescopes
- */
-- (instancetype)initWithScopes:(NSArray <NSString *> *)scopes
-__attribute__((deprecated("Instead use initWithAuthUI:permissions:"))) NS_DESIGNATED_INITIALIZER;
+- (instancetype)init NS_UNAVAILABLE;
 
 @end
 

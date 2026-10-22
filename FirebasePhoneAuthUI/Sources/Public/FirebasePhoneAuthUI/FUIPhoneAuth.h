@@ -66,15 +66,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithAuthUI:(FUIAuth *)authUI
           blacklistedCountries:(NSSet<NSString *> *)countries;
 
-/** @fn signInWithPresentingViewController:
-    @brief Signs in with phone auth provider.
-        @see FUIAuthDelegate.authUI:didSignInWithAuthDataResult:URL:error: for method callback.
-    @param presentingViewController The view controller used to present the UI.
- */
-- (void)signInWithPresentingViewController:(UIViewController *)presentingViewController
-__attribute__((deprecated("This is deprecated API and will be removed in a future release."
-                          "Please use signInWithPresentingViewController:phoneNumber:")));
-
 /** @fn signInWithPresentingViewController:phoneNumber:
     @brief Signs in with phone auth provider.
         @see FUIAuthDelegate.authUI:didSignInWithAuthDataResult:URL:error: for method callback.

@@ -99,8 +99,8 @@ import FirebaseAuthUI
 
 let providers: [FUIAuthProvider] = [
   FUIEmailAuth(),
-  FUIGoogleAuth(),
-  FUIFacebookAuth(),
+  FUIGoogleAuth(authUI: FUIAuth.defaultAuthUI()),
+  FUIFacebookAuth(authUI: FUIAuth.defaultAuthUI()),
   FUIPhoneAuth(authUI: FUIAuth.defaultAuthUI()),
   FUIOAuth.appleAuthProvider(),
   FUIOAuth.twitterAuthProvider(),
@@ -119,8 +119,8 @@ authUI?.providers = providers
 
 NSArray<id<FUIAuthProvider>> *providers = @[
   [[FUIEmailAuth alloc] init],
-  [[FUIGoogleAuth alloc] init],
-  [[FUIFacebookAuth alloc] init],
+  [[FUIGoogleAuth alloc] initWithAuthUI:[FUIAuth defaultAuthUI]],
+  [[FUIFacebookAuth alloc] initWithAuthUI:[FUIAuth defaultAuthUI]],
   [[FUIPhoneAuth alloc] initWithAuthUI:[FUIAuth defaultAuthUI]],
   [FUIOAuth appleAuthProvider],
   [FUIOAuth twitterAuthProvider],

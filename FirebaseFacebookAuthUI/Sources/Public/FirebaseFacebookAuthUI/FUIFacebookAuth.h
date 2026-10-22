@@ -68,18 +68,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithAuthUI:(FUIAuth *)authUI
                    permissions:(NSArray *)permissions NS_DESIGNATED_INITIALIZER;
 
-/** @fn init
-    @brief Conevenience initializer. Uses a default permission of `@[ "email" ]`.
- */
-- (instancetype)init
-__attribute__((deprecated("Instead use initWithAuthUI:")));
-
-/** @fn initWithPermissions:
-    @param permissions The permissions of the app. This array must be an array of specific string values
-      as defined in https://developers.facebook.com/docs/facebook-login/permissions/
- */
-- (instancetype)initWithPermissions:(NSArray *)permissions
-__attribute__((deprecated("Instead use initWithAuthUI:permissions:"))) NS_DESIGNATED_INITIALIZER;
+- (instancetype)init NS_UNAVAILABLE;
 
 @end
 

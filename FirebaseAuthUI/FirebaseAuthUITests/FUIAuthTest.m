@@ -75,11 +75,10 @@
 @end
 
 @implementation FUIAuthUIDelegate
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (void)authUI:(FUIAuth *)authUI didSignInWithUser:(FIRUser *)user error:(NSError *)error {
+- (void)authUI:(FUIAuth *)authUI
+    didSignInWith:(nullable FIRAuthDataResult *)authDataResult
+            error:(nullable NSError *)error {
 }
-#pragma clang diagnostic pop
 
 - (FUIAuthPickerViewController *)authPickerViewControllerForAuthUI:(FUIAuth *)authUI {
   Class controllerClass = [FUIAuthPickerViewController class];

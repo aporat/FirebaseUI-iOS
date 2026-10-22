@@ -158,11 +158,6 @@ static NSString *const kEmailLinkSignInLinkingCredentialKey = @"FIRAuthEmailLink
   return [UIColor whiteColor];
 }
 
-- (void)signInWithPresentingViewController:(UIViewController *)presentingViewController {
-  [self signInWithPresentingViewController:presentingViewController
-                                     email:nil];
-}
-   
 - (void)signInWithPresentingViewController:(UIViewController *)presentingViewController
                                      email:(nullable NSString *)email {
   [self.authUI signInWithProviderUI:self
@@ -170,17 +165,6 @@ static NSString *const kEmailLinkSignInLinkingCredentialKey = @"FIRAuthEmailLink
                        defaultValue:email];
 }
 
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (void)signInWithEmail:(nullable NSString *)email
-    presentingViewController:(nullable UIViewController *)presentingViewController
-                  completion:(nullable FUIAuthProviderSignInCompletionBlock)completion {
-  [self signInWithDefaultValue:email
-      presentingViewController:presentingViewController
-                    completion:completion];
-}
-#pragma clang diagnostic pop
 
 - (void)signInWithDefaultValue:(nullable NSString *)defaultValue
       presentingViewController:(nullable UIViewController *)presentingViewController

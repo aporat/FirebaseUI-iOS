@@ -86,21 +86,6 @@ static NSString *const kSignInWithGoogle = @"SignInWithGoogle";
   return self;
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (instancetype)init {
-  return [self initWithScopes:[[self class] defaultScopes]];
-}
-
-- (instancetype)initWithScopes:(NSArray *)scopes {
-  self = [super init];
-  if (self) {
-    _scopes = [scopes copy];
-  }
-  return self;
-}
-#pragma clang diagnostic pop
-
 - (GIDSignIn *)googleSignIn {
   return GIDSignIn.sharedInstance;
 }
@@ -151,17 +136,6 @@ static NSString *const kSignInWithGoogle = @"SignInWithGoogle";
 - (UIColor *)buttonTextColor {
   return [UIColor colorWithWhite:0 alpha:0.54f];
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (void)signInWithEmail:(nullable NSString *)email
-    presentingViewController:(nullable UIViewController *)presentingViewController
-                  completion:(nullable FUIAuthProviderSignInCompletionBlock)completion {
-  [self signInWithDefaultValue:email
-      presentingViewController:presentingViewController
-                    completion:completion];
-}
-#pragma clang diagnostic pop
 
 - (void)signInWithDefaultValue:(nullable NSString *)defaultValue
       presentingViewController:(nullable UIViewController *)presentingViewController

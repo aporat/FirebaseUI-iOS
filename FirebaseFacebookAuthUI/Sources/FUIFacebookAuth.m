@@ -113,22 +113,6 @@ static NSString *const kFacebookDisplayName = @"FacebookDisplayName";
   return [self initWithAuthUI:authUI permissions:@[ @"email" ]];
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (instancetype)initWithPermissions:(NSArray *)permissions {
-  self = [super init];
-  if (self != nil) {
-    _scopes = permissions;
-    [self configureProvider];
-  }
-  return self;
-}
-
-- (instancetype)init {
-  return [self initWithPermissions:@[ @"email" ]];
-}
-#pragma clang diagnostic pop
-
 
 #pragma mark - FUIAuthProvider
 
@@ -177,17 +161,6 @@ static NSString *const kFacebookDisplayName = @"FacebookDisplayName";
 - (UIColor *)buttonTextColor {
   return [UIColor whiteColor];
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-implementations"
-- (void)signInWithEmail:(nullable NSString *)email
-    presentingViewController:(nullable UIViewController *)presentingViewController
-                  completion:(nullable FUIAuthProviderSignInCompletionBlock)completion {
-  [self signInWithDefaultValue:email
-      presentingViewController:presentingViewController
-                    completion:completion];
-}
-#pragma clang diagnostic pop
 
 - (void)signInWithDefaultValue:(nullable NSString *)defaultValue
       presentingViewController:(nullable UIViewController *)presentingViewController

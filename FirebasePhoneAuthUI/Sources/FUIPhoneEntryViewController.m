@@ -72,19 +72,12 @@ static NSString *const kNextButtonAccessibilityID = @"NextButtonAccessibilityID"
   FUIPhoneNumber *_phoneNumber;
 }
 
+// Override of the superclass designated initializer, so it still sets up country codes.
 - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil
                          bundle:(nullable NSBundle *)nibBundleOrNil
                          authUI:(FUIAuth *)authUI {
   return [self initWithNibName:nibNameOrNil
                         bundle:nibBundleOrNil
-                        authUI:authUI
-                   phoneNumber:nil
-                  countryCodes:nil];
-}
-
-- (instancetype)initWithAuthUI:(FUIAuth *)authUI {
-  return [self initWithNibName:NSStringFromClass([self class])
-                        bundle:[FUIPhoneAuth bundle]
                         authUI:authUI
                    phoneNumber:nil
                   countryCodes:nil];

@@ -105,15 +105,6 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property(nonatomic, assign, readonly) BOOL requireDisplayName;
 
-/** @fn signInWithPresentingViewController:
-    @brief Signs in with email auth provider.
-        @see FUIAuthDelegate.authUI:didSignInWithAuthDataResult:URL:error: for method callback.
-    @param presentingViewController The view controller used to present the UI.
- */
-- (void)signInWithPresentingViewController:(UIViewController *)presentingViewController
-__attribute__((deprecated("This is deprecated API and will be removed in a future release."
-                          "Please use signInWithPresentingViewController:email:")));
-
 /** @fn signInWithPresentingViewController:email:
     @brief Signs in with email auth provider.
         @see FUIAuthDelegate.authUI:didSignInWithAuthDataResult:URL:error: for method callback.
