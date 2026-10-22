@@ -153,8 +153,8 @@ NS_ASSUME_NONNULL_BEGIN
                     completion:(nullable FUIAuthProviderSignInCompletionBlock)completion {
   _pendingSignInCallback = completion;
   
-  FUIPhoneAuth *delegate = [_authUI providerWithID:@"phone"];
-  if (!delegate) {
+  id<FUIAuthProvider> provider = [_authUI providerWithID:@"phone"];
+  if (!provider) {
     NSError *error = [FUIAuthErrorUtils errorWithCode:FUIAuthErrorCodeCantFindProvider
                                              userInfo:@{
                        FUIAuthErrorUserInfoProviderIDKey : @"phone"
