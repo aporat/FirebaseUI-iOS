@@ -8,34 +8,16 @@ user-generated content. Cloud Storage is a powerful, simple,
 and cost-effective object storage service.
 
 FirebaseUI provides bindings to download an image file stored in Cloud Storage
-from a [`FIRStorageReference`][storage-reference] and display it using the popular
-[SDWebImage][sdwebimage] library. This technique allows you to get all of SDWebImage's performance
-benefits while leveraging Cloud Storage's authenticated storage capabilities.
+from a [`StorageReference`][storage-reference] and display it using the
+[Kingfisher][kingfisher] library. Downloads go through the Firebase Storage SDK, so they
+respect your Storage security rules and don't need public download URLs.
 
-To load an image from a `FIRStorageReference`, simply use the `UIImageView+FirebaseStorage` extensions:
-
-```objective-c
-// Objective-C
-
-// Reference to an image file in Cloud Storage
-FIRStorageReference *reference = ...;
-
-// UIImageView in your ViewController
-UIImageView *imageView = ...;
-
-// Load the image using SDWebImage
-[imageView sd_setImageWithStorageReference:reference placeholderImage:placeholderImage];
-
-// Use gs:// URL directly with StorageImageLoader
-NSURL *storageUrl = [NSURL URLWithString:@"gs://..."];
-[imageView sd_setImageWithURL:storageUrl placeholderImage:placeholderImage options:0 context:@{SDWebImageContextImageLoader : FUIStorageImageLoader.sharedLoader}];
-
-// Use progressive downloading and decoding for images
-[imageView sd_setImageWithStorageReference:reference placeholderImage:placeholderImage options:SDWebImageProgressiveLoad];
-```
+To load an image from a `StorageReference`, use the `kf.setImage(with:)` extension on `UIImageView`:
 
 ```swift
-// Swift
+import FirebaseStorage
+import FirebaseStorageUI
+import Kingfisher
 
 // Reference to an image file in Cloud Storage
 let reference: StorageReference = ...
@@ -43,22 +25,30 @@ let reference: StorageReference = ...
 // UIImageView in your ViewController
 let imageView: UIImageView = ...
 
-// Load the image using SDWebImage
-imageView.sd_setImage(with: reference, placeholderImage: placeholderImage)
+// Load the image
+imageView.kf.setImage(with: reference, placeholder: placeholderImage)
 
-// Use gs:// URL directly with StorageImageLoader
-let storageUrl = URL(string: "gs://...")
-imageView.sd_setImage(with: storageUrl, placeholderImage: placeholderImage, options:[], context: [.imageLoader : StorageImageLoader.shared])
+// Allow larger images (the default limit is 10 MB) and use any Kingfisher options
+imageView.kf.setImage(with: reference,
+                      maxImageSize: 20_000_000,
+                      placeholder: placeholderImage,
+                      options: [.transition(.fade(0.2))]) { result in
+  // ...
+}
 
-// Use progressive downloading and decoding for images
-imageView.sd_setImage(with: reference, placeholderImage: placeholderImage, options: [.progressiveLoad])
+// Use the provider directly anywhere Kingfisher takes an image source
+let provider = StorageImageDataProvider(storageReference: reference)
+KingfisherManager.shared.retrieveImage(with: .provider(provider)) { result in
+  // ...
+}
 ```
 
-Images are cached by their path in Cloud Storage, so repeated loads will be
-fast and conserve bandwidth. For more information on caching in SDWebImage,
-see [this guide][sdwebimage-caching].
+Images are cached under their `gs://bucket/path` key in Kingfisher's memory and disk caches,
+so repeated loads are fast and conserve bandwidth. Cancelling the returned `DownloadTask`
+(or calling `imageView.kf.cancelDownloadTask()`) cancels the Storage download.
+For more on caching, see [Kingfisher's cheat sheet][kingfisher-cache].
 
 [firebase-storage]: https://firebase.google.com/docs/storage/
-[sdwebimage]: https://github.com/rs/SDWebImage
-[storage-reference]: https://firebase.google.com/docs/reference/ios/firebasestorage/interface_f_i_r_storage_reference
-[sdwebimage-caching]: https://github.com/rs/SDWebImage#using-asynchronous-image-caching-independently
+[kingfisher]: https://github.com/onevcat/Kingfisher
+[storage-reference]: https://firebase.google.com/docs/reference/swift/firebasestorage/api/reference/Classes/StorageReference
+[kingfisher-cache]: https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#cache

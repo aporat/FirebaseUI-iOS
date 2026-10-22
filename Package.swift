@@ -81,8 +81,8 @@ let package = Package(
       "7.4.1" ..< "9.0.0"
     ),
     .package(
-      url: "https://github.com/SDWebImage/SDWebImage.git",
-      from: "5.0.0"
+      url: "https://github.com/onevcat/Kingfisher.git",
+      from: "8.0.0"
     ),
   ],
   targets: [
@@ -226,15 +226,10 @@ let package = Package(
       name: "FirebaseStorageUI",
       dependencies: [
         .product(name: "FirebaseStorage", package: "firebase-ios-sdk"),
-        .product(name: "SDWebImage", package: "SDWebImage"),
+        .product(name: "Kingfisher", package: "Kingfisher"),
       ],
       path: "FirebaseStorageUI/Sources",
-      exclude: ["Info.plist"],
-      resources: nil,
-      publicHeadersPath: "Public",
-      cSettings: [
-        .headerSearchPath("../../"),
-      ]
+      exclude: ["Info.plist"]
     ),
   ]
 )

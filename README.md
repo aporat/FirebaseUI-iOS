@@ -41,7 +41,7 @@ Then add only the products you need to your target. Each product is an independe
 | `FirebaseAnonymousAuthUI` | Anonymous sign-in                                  |
 | `FirebaseDatabaseUI`      | Realtime Database table and collection view bindings |
 | `FirebaseFirestoreUI`     | Firestore table and collection view bindings       |
-| `FirebaseStorageUI`       | Cloud Storage image loading via SDWebImage         |
+| `FirebaseStorageUI`       | Cloud Storage image loading via Kingfisher         |
 
 The auth provider libraries all depend on `FirebaseAuthUI`, so adding one of them pulls the core library in automatically. In a `Package.swift` target they look like this:
 
@@ -51,7 +51,7 @@ The auth provider libraries all depend on `FirebaseAuthUI`, so adding one of the
 .product(name: "FirebaseGoogleAuthUI", package: "FirebaseUI-UIKit-iOS"),
 ```
 
-You also need to [add the Firebase SDK](https://firebase.google.com/docs/ios/setup) to your project and call `FirebaseApp.configure()` before using any FirebaseUI component. The Firebase, Google Sign-In, Facebook, and SDWebImage SDKs are resolved as transitive dependencies of this package.
+You also need to [add the Firebase SDK](https://firebase.google.com/docs/ios/setup) to your project and call `FirebaseApp.configure()` before using any FirebaseUI component. The Firebase, Google Sign-In, Facebook, and Kingfisher SDKs are resolved as transitive dependencies of this package.
 
 ### Provider configuration
 
